@@ -12,6 +12,30 @@ export interface PhotoshopInfo {
   appName?: string;
 }
 
+// Linux平台的占位执行器（不支持实际的Photoshop操作）
+class LinuxExecutor implements ScriptExecutor {
+  private logger: Logger;
+
+  constructor() {
+    this.logger = new Logger('LinuxExecutor');
+  }
+
+  async isPhotoshopRunning(): Promise<boolean> {
+    this.logger.warn('Photoshop is not supported on Linux');
+    return false;
+  }
+
+  async launchPhotoshop(_path: string): Promise<void> {
+    this.logger.warn('Photoshop is not supported on Linux');
+    throw new Error('Photoshop is not supported on Linux');
+  }
+
+  async execute(_script: string, _timeout?: number): Promise<unknown> {
+    this.logger.warn('Photoshop is not supported on Linux');
+    throw new Error('Photoshop is not supported on Linux');
+  }
+}
+
 export class PhotoshopConnection {
   private logger: Logger;
   private detector: PhotoshopDetector;
@@ -30,6 +54,10 @@ export class PhotoshopConnection {
     } else if (platformType === 'darwin') {
       this.macosExecutor = new MacOSExecutor();
       this.executor = this.macosExecutor;
+    } else if (platformType === 'linux') {
+      // Linux平台使用占位执行器，让MCP服务器能够启动
+      this.logger.warn('Running on Linux platform - Photoshop is not supported');
+      this.executor = new LinuxExecutor();
     } else {
       throw new Error(`Unsupported platform: ${platformType}`);
     }

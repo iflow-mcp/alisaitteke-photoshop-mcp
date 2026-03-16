@@ -15,6 +15,10 @@ async function main() {
     logger.info('Photoshop MCP Server is running');
   } catch (error) {
     logger.error('Failed to start server:', error);
+    if (error instanceof Error) {
+      logger.error('Error message:', error.message);
+      logger.error('Error stack:', error.stack);
+    }
     process.exit(1);
   }
 }

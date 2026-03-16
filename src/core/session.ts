@@ -18,7 +18,7 @@ export class Session {
     this.logger = new Logger('Session');
     this.connection = new PhotoshopConnection();
     this.config = {
-      autoConnect: true,
+      autoConnect: false, // 修改默认值为false，不自动连接
       reconnectAttempts: 3,
       reconnectDelay: 1000,
       ...config,
@@ -29,9 +29,9 @@ export class Session {
   async initialize(): Promise<void> {
     this.logger.info('Initializing session...');
 
-    if (this.config.autoConnect) {
-      await this.connect();
-    }
+    // 不再自动连接Photoshop，让MCP服务器能够启动
+    // 实际连接会在需要时由工具调用触发
+    this.logger.info('Session initialized (Photoshop connection will be established on first tool call)');
   }
 
   async connect(): Promise<boolean> {

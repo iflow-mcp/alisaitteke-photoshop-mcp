@@ -1,5 +1,5 @@
 {
-  "name": "@alisaitteke/photoshop-mcp",
+  "name": "@iflow-mcp/alisaitteke-photoshop-mcp",
   "version": "0.1.2",
   "description": "MCP server for Adobe Photoshop automation - control Photoshop from AI assistants",
   "main": "dist/index.js",
